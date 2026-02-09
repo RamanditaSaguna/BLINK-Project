@@ -1,66 +1,78 @@
-# 1. Gunakan Base Image Python (Linux)
+# ==========================================
+# STAGE 1: Python Backend (RAG Engine)
+# ==========================================
+FROM python:3.10-slim AS backend-build
+
+WORKDIR /app/backend
+
+# Install system dependencies for Python packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copy Python Code
+COPY backend/ .
+
+# ==========================================
+# STAGE 2: Node.js Backend (Gateway)
+# ==========================================
+FROM node:20-slim AS node-build
+
+WORKDIR /app/backend-app
+
+# Install Node dependencies
+COPY backend-app/package.json .
+RUN npm install --production
+
+# Copy Node Code
+COPY backend-app/ .
+
+# ==========================================
+# STAGE 3: Final Production Image
+# ==========================================
 FROM python:3.10-slim
 
-# 2. Set Working Directory
 WORKDIR /app
 
-# 3. Install System Tools (curl, git, build-essentials untuk compile library) & Node.js
-# Kita pakai script setup NodeSource untuk dapat Node versi terbaru (v20)
-RUN apt-get update && apt-get install -y \
+# Install Runtime Dependencies (Node.js, curl, git, zstd for Ollama)
+# Note: Added 'npm' explicitly if needed, but nodejs usually includes it.
+RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
+    ca-certificates \
     git \
-    build-essential \
+    zstd \
     && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y nodejs \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# ----------------------------------------------------
-# A. SETUP BACKEND PYTHON (RAG ENGINE)
-# ----------------------------------------------------
-# Copy requirements dulu biar caching layer docker efisien
-COPY backend/requirements.txt ./backend/requirements.txt
-
-# Install Python Dependencies
-WORKDIR /app/backend
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy seluruh kode backend Python
-COPY backend/ ./
-
-# ----------------------------------------------------
-# B. SETUP BACKEND APP NODE.JS (GATEWAY)
-# ----------------------------------------------------
-WORKDIR /app/backend-app
-
-# Copy package.json
-COPY backend-app/package.json ./
-
-# Install Node Dependencies
-RUN npm install
-
-# Copy seluruh kode backend Node
-COPY backend-app/ ./
-
-# ----------------------------------------------------
-# C. SETUP OLLAMA (Local LLM inside Container)
-# ----------------------------------------------------
-# Catatan: Di RunPod, lebih baik install Ollama saat runtime atau pakai Template Ollama.
-# Tapi untuk pembelajaran "All-in-One", kita coba install script binary-nya.
+# Install Ollama (AI Model Runner)
 RUN curl -fsSL https://ollama.com/install.sh | sh
 
-# ----------------------------------------------------
-# D. FINAL CONFIGURATION
-# ----------------------------------------------------
-WORKDIR /app
+# Copy Python Environment & Code from Stage 1
+COPY --from=backend-build /usr/local/lib/python3.10/site-packages /usr/local/lib/python3.10/site-packages
+COPY --from=backend-build /usr/local/bin /usr/local/bin
+COPY --from=backend-build /app/backend /app/backend
 
-# Copy Script Start (untuk jalanin 3 layanan sekaligus: Ollama, Python, Node)
-COPY start.sh ./
+# Copy Node.js App from Stage 2
+COPY --from=node-build /app/backend-app /app/backend-app
+
+# Copy Start Script
+COPY start.sh .
 RUN chmod +x start.sh
 
-# Expose Port (Documenting only, RunPod maps this via UI)
-# 3000: Node.js (Main Entry)
-# 8000: Python (Internal API, but exposed just in case)
+# Environment Variables (Default)
+ENV PORT=3000
+ENV HOST=0.0.0.0
+ENV PYTHON_API_URL=http://localhost:8000
+
+# Expose Ports
 EXPOSE 3000 8000
 
-# Perintah saat container nyala
+# Start Application
 CMD ["./start.sh"]
