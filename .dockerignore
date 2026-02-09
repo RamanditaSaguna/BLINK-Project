@@ -1,0 +1,9 @@
+node_modules
+venv
+.venv
+__pycache__
+.git
+.env
+data/raw_pdfs/*
+!data/raw_pdfs/.keep
+logs/*

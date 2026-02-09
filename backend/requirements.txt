@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+chromadb
+langchain
+langchain-community
+langchain-text-splitters
+mistralai
+python-multipart
+pypdf
+requests
+httpx
+python-dotenv
+pydantic
+pydantic-settings

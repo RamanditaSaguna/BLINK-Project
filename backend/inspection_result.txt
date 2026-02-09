@@ -1,0 +1,51 @@
+Total Documents in DB: 23
+--------------------------------------------------
+Document 1 ID: f9beacad-480a-4365-bd18-f4db1511cf1f
+Metadata:
+  - source: 13.1.14 Manajemen Email.pdf
+  - title: Unknown
+  - revision: 00  |
+  - date: Unknown
+  - doc_no: BLI/IT/13.1.14 | Revisi : 00  |
+Content Preview: |  BGR LOGISTIK INDONESIA Subsidiary of β | SISTEM OPERASIONAL PROSEDUR IT: MANAJEMEN EMAIL  |   | |...
+--------------------------------------------------
+Document 2 ID: 57f84c9d-8604-4709-b310-1b04c2da4c68
+Metadata:
+  - revision: 00  |
+  - title: Unknown
+  - date: Unknown
+  - source: 13.1.14 Manajemen Email.pdf
+  - Sub-Bab: PENANGGUNG JAWAB
+  - doc_no: BLI/IT/13.1.14 | Revisi : 00  |
+Content Preview: |   | Dibuat Oleh | Diperiksa Oleh | Disetujui Oleh | Disahkan Oleh  | | --- | --- | --- | --- | ---...
+--------------------------------------------------
+Document 3 ID: cb6e2851-bed5-4cea-9a8e-d61a01cf3a0c
+Metadata:
+  - title: Unknown
+  - revision: 00  |
+  - Sub-Bab: PENANGGUNG JAWAB
+  - date: Unknown
+  - doc_no: BLI/IT/13.1.14 | Revisi : 00  |
+  - source: 13.1.14 Manajemen Email.pdf
+Content Preview: DISTRIBUSI   |  NO. SALINAN | PENERIMA | NO. SALINAN | PENERIMA  | | --- | --- | --- | --- | |  BLI/...
+--------------------------------------------------
+Document 4 ID: 05fcd690-46fc-4cc2-a6fa-157a9ca6b76a
+Metadata:
+  - date: Unknown
+  - title: Unknown
+  - source: 13.1.14 Manajemen Email.pdf
+  - revision: 00  |
+  - Sub-Bab: PENANGGUNG JAWAB
+  - doc_no: BLI/IT/13.1.14 | Revisi : 00  |
+Content Preview: |  BLI/KP-09 | Kepala Divisi Hukum | BLI/DIV-27 | Kepala Cabang Balikpapan  | |  BLI/KP-10 | Kepala ...
+--------------------------------------------------
+Document 5 ID: 80e7d4b7-08d0-4313-b125-4b22881de0f0
+Metadata:
+  - date: Unknown
+  - source: 13.1.14 Manajemen Email.pdf
+  - revision: 00  |
+  - title: Unknown
+  - doc_no: BLI/IT/13.1.14 | Revisi : 00  |
+  - Sub-Bab: PENANGGUNG JAWAB
+Content Preview: |  BLI/DIV-18 | Kepala Cabang Lampung |  |   |   |  BGR Subsidiary of B- | SISTEM OPERASIONAL PROSED...
+--------------------------------------------------
